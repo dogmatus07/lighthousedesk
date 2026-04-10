@@ -1,0 +1,179 @@
+/*
+ * LighthouseDesk — Custom Branding CSS
+ *
+ * This file is injected into Chatwoot via the Custom CSS setting
+ * in Settings → Account → Custom CSS (paste this content there)
+ *
+ * Or served at /custom.css via Nginx and linked via a <link> tag injection.
+ *
+ * Branding:
+ *   Primary bg:  #0B0B0B (black)
+ *   Accent:      #2563EB (electric blue) or #7C3AED (deep purple)
+ *   Text:        #F9FAFB (near white)
+ *   Neutral:     #1F2937 (dark grey)
+ */
+
+/* =========================================================
+   1. CSS VARIABLE OVERRIDES
+   Chatwoot uses --color-woot-* variables throughout.
+   Override them here to apply globally.
+   ========================================================= */
+
+:root {
+  /* Primary brand colour (accent blue) */
+  --color-woot-500: #2563EB;
+  --color-woot-600: #1D4ED8;
+  --color-woot-400: #3B82F6;
+  --color-woot-300: #93C5FD;
+  --color-woot-100: #DBEAFE;
+  --color-woot-50:  #EFF6FF;
+
+  /* Background surfaces */
+  --color-background: #0B0B0B;
+  --color-background-light: #111111;
+  --s-25: #111111;
+  --s-50: #1A1A1A;
+  --s-75: #222222;
+  --s-100: #2A2A2A;
+  --s-200: #333333;
+  --s-700: #CCCCCC;
+  --s-800: #E5E5E5;
+  --s-900: #F9FAFB;
+
+  /* Sidebar */
+  --space-sidebar: 56px;
+}
+
+/* =========================================================
+   2. HIDE ALL "CHATWOOT" TEXT OCCURRENCES
+   Uses visibility tricks — safer than display:none for layout
+   ========================================================= */
+
+/* "Powered by Chatwoot" in the widget */
+.branding--link,
+.powered-by,
+[data-key="powered_by_chatwoot"],
+a[href*="chatwoot.com"] {
+  display: none !important;
+}
+
+/* Page title suffix — handled by INSTALLATION_NAME env var,
+   but belt-and-suspenders: */
+/* (no CSS trick needed if env var is set correctly) */
+
+/* =========================================================
+   3. SIDEBAR — Dark theme
+   ========================================================= */
+
+.sidebar-wrap,
+.sidebar {
+  background-color: #0B0B0B !important;
+  border-right: 1px solid #1F2937 !important;
+}
+
+.sidebar--row,
+.sidebar-item {
+  color: #9CA3AF !important;
+}
+
+.sidebar--row:hover,
+.sidebar-item:hover,
+.sidebar--row.active,
+.sidebar-item.active {
+  background-color: #1F2937 !important;
+  color: #F9FAFB !important;
+}
+
+/* =========================================================
+   4. TOP NAVIGATION BAR
+   ========================================================= */
+
+.primary-nav,
+.header-wrap {
+  background-color: #0B0B0B !important;
+  border-bottom: 1px solid #1F2937 !important;
+}
+
+/* =========================================================
+   5. MAIN CONTENT AREA
+   ========================================================= */
+
+.app-content,
+.view-box {
+  background-color: #111111 !important;
+}
+
+/* =========================================================
+   6. LOGIN PAGE — Full rebrand
+   ========================================================= */
+
+/* Hide Chatwoot logo on login page */
+.auth-wrapper .logo,
+.auth-logo {
+  content: url('/brand-assets/logo.png') !important;
+  max-height: 40px;
+}
+
+/* Login page background */
+.auth-wrapper {
+  background-color: #0B0B0B !important;
+}
+
+/* Login card */
+.auth-wrapper .auth-box {
+  background-color: #111111 !important;
+  border: 1px solid #1F2937 !important;
+  border-radius: 12px !important;
+}
+
+/* =========================================================
+   7. BUTTONS — Brand accent color
+   ========================================================= */
+
+.button.nice,
+.button--primary,
+button[type="submit"] {
+  background-color: #2563EB !important;
+  border-color: #2563EB !important;
+}
+
+.button.nice:hover,
+.button--primary:hover {
+  background-color: #1D4ED8 !important;
+}
+
+/* =========================================================
+   8. CHAT WIDGET — Remove Chatwoot identity
+   ========================================================= */
+
+.woot-widget-bubble {
+  background-color: #2563EB !important;
+}
+
+.woot-widget-holder .woot-header {
+  background-color: #0B0B0B !important;
+}
+
+/* =========================================================
+   9. TYPOGRAPHY
+   ========================================================= */
+
+body, .app-wrapper {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+}
+
+/* =========================================================
+   10. MISC POLISH
+   ========================================================= */
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #111111; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4B5563; }
+
+/* Focus ring — brand colour */
+*:focus-visible {
+  outline: 2px solid #2563EB !important;
+  outline-offset: 2px;
+}
